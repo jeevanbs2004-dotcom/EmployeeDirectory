@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+</head>
+<body>
+{% if employees %}
+    <ul>
+        {% for employee in employees %}
+            <li>
+                {{ employee.name }}<br>
+                Job Title: {{ employee.job_title }}<br>
+                Salary: ${{ employee.salary }}<br>
+
+                {% if employee.is_full_time %}
+                    <span style="color: green;">Full-Time</span>
+                {% else %}
+                    <span style="color: red;">Part-Time</span>
+                {% endif %}
+            </li>
+            <br>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No employees available.</p>
+{% endif %}
+</body>
+</html>
